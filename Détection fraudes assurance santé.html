@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographie : Détection de Fraude en Assurance Santé | Nextcare 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            min-height: 250px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            padding: 24px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-value {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+        }
+        .stat-label {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #4B5563;
+        }
+        .section-intro {
+            font-size: 1.125rem;
+            color: #374151;
+            max-width: 48rem;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+        h2 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #111827;
+            text-align: center;
+        }
+        h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1F2937;
+            margin-bottom: 1rem;
+        }
+        .flow-box {
+            background-color: #F3F4F6;
+            border: 2px solid #D1D5DB;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+            font-weight: 600;
+            color: #1F2937;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .flow-arrow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 3rem;
+            font-size: 2rem;
+            color: #9CA3AF;
+        }
+        .palette-primary { color: #00F0B5; }
+        .palette-secondary { color: #FFC024; }
+        .palette-tertiary { color: #FF7400; }
+        .bg-palette-primary-light { background-color: #E6FEF8; }
+        .bg-palette-secondary-light { background-color: #FFF9E9; }
+        .bg-palette-tertiary-light { background-color: #FFF1E6; }
+        .border-palette-primary { border-color: #00F0B5; }
+        .border-palette-secondary { border-color: #FFC024; }
+        .border-palette-tertiary { border-color: #FF7400; }
+        .disclaimer {
+            background-color: #fef9e7;
+            border-left: 4px solid #FFC024;
+            padding: 0.75rem 1.5rem;
+            margin: 1rem 0 2rem 0;
+            font-size: 0.95rem;
+            color: #92400e;
+            border-radius: 0 8px 8px 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-8">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-center text-gray-900 leading-tight">
+                Démasquer la Fraude en Assurance Santé
+            </h1>
+            <p class="text-center text-xl text-gray-600 mt-4">
+                Une analyse actuarielle basée sur les données de Nextcare Tunisie (2024)
+            </p>
+            <!-- Ajout du disclaimer de confidentialité -->
+            <div class="disclaimer max-w-4xl mx-auto mt-6">
+                <p class="font-semibold">🔒 Données illustratives</p>
+                <p>Les chiffres présentés dans cette infographie sont modifiés et ne correspondent pas aux données réelles de l'étude, par souci de confidentialité. Les proportions et tendances sont toutefois fidèles aux résultats originaux.</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Section Défi -->
+        <section id="challenge" class="mb-20">
+            <h2 class="mb-6">Le Défi : Plus de 600 000 Réclamations à Analyser</h2>
+            <p class="section-intro mb-12">
+                Face à un volume croissant de réclamations, les méthodes traditionnelles de détection de fraude (règles fixes, audits manuels) sont insuffisantes. Une approche data-driven est nécessaire pour identifier les comportements atypiques, qu'ils soient individuels ou collectifs.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <div class="stat-card">
+                    <div class="stat-value text-blue-600">620 000</div>
+                    <div class="stat-label">Réclamations analysées</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value text-blue-600">78 000</div>
+                    <div class="stat-label">Bénéficiaires uniques</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value text-blue-600">16 200</div>
+                    <div class="stat-label">Prestataires de santé uniques</div>
+                </div>
+            </div>
+            
+            <div class="card p-6 md:p-8">
+                <h3>Comprendre le Portefeuille de Soins (2024)</h3>
+                <p class="text-gray-600 mb-8 text-center">La majorité des réclamations concerne des soins ambulatoires (Out-Patient), mais la structure des coûts est très différente.</p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="text-lg font-semibold text-center mb-4">Répartition des Réclamations par Type de Soin (FOB)</h4>
+                        <div class="chart-container">
+                            <canvas id="fobChart" aria-label="Graphique en barres de la répartition des réclamations par type de soin" role="img"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-center mb-4">Répartition par Type de Prestataire</h4>
+                        <div class="chart-container">
+                            <canvas id="providerTypeChart" aria-label="Graphique en barres horizontales de la répartition des réclamations par type de prestataire" role="img"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Stratégie -->
+        <section id="strategy" class="mb-20">
+            <h2 class="mb-6">Une Stratégie de Détection Multi-Niveaux</h2>
+            <p class="section-intro mb-12">
+                Aucun modèle ne peut tout détecter. Notre méthodologie combine deux approches complémentaires pour couvrir différents types de fraude : l'analyse statistique individuelle (tabulaire) et l'analyse des relations (graphe).
+            </p>
+            <div class="card p-6 md:p-10 max-w-4xl mx-auto">
+                <div class="flex flex-col items-center">
+                    <div class="flow-box w-full md:w-3/4">Données de Réclamations (620k lignes)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-box w-full md:w-3/4 bg-blue-100 border-blue-300">Preprocessing & Feature Engineering (Z-Scores, Ratios, Logs)</div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="w-full flex flex-col md:flex-row gap-6 justify-center">
+                        <div class="flex-1 flex flex-col items-center">
+                            <div class="flow-box w-full bg-palette-primary-light border-palette-primary">Approche 1: Modèles Tabulaires</div>
+                            <div class="flow-arrow">↓</div>
+                            <div class="flow-box w-full text-sm">Isolation Forest (Anomalies Globales)<br>+<br>Local Outlier Factor (Anomalies Locales)</div>
+                        </div>
+                        <div class="flex-1 flex flex-col items-center">
+                            <div class="flow-box w-full bg-palette-secondary-light border-palette-secondary">Approche 2: Modèle Graphe</div>
+                            <div class="flow-arrow">↓</div>
+                            <div class="flow-box w-full text-sm">Graphe Biparti (Bénéficiaire-Prestataire)<br>+<br>Analyse de Connexions (4-Cycles)</div>
+                        </div>
+                    </div>
+                    <div class="flow-arrow mt-6">↓</div>
+                    <div class="flow-box w-full md:w-3/4 bg-red-100 border-red-300">Scores de Suspicion Combinés</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Résultats Tabulaires -->
+        <section id="findings-tabular" class="mb-20">
+            <h2 class="mb-6">Résultat 1: Les Modèles Tabulaires (IF & LOF)</h2>
+            <p class="section-intro mb-12">
+                Les modèles statistiques sont très efficaces pour trouver des anomalies individuelles. Cependant, ils trouvent des types d'anomalies très différents.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card p-6 md:p-8">
+                    <h3><span class="palette-primary">Isolation Forest</span> : Le Détecteur d'Extrêmes</h3>
+                    <p class="text-gray-600 mb-6">Ce modèle excelle à trouver les anomalies "globales" : des réclamations si extrêmes qu'elles se distinguent facilement du reste. Il cible principalement les coûts élevés.</p>
+                    <h4 class="text-lg font-semibold text-center mb-4">Sur-représentation (Lift) dans le Top 300 Anomalies</h4>
+                    <div class="chart-container">
+                        <canvas id="ifLiftChart" aria-label="Graphique en barres du lift des anomalies par type de soin pour Isolation Forest" role="img"></canvas>
+                    </div>
+                    <p class="mt-6 font-semibold text-center text-gray-700">
+                        <span class="palette-primary">Leçon Clé :</span> L'IF identifie les fraudes évidentes et coûteuses, comme les hospitalisations (In-Patient) et les équipements optiques (Optical) suspects.
+                    </p>
+                </div>
+                <div class="card p-6 md:p-8">
+                    <h3><span class="palette-secondary">Local Outlier Factor (LOF)</span> : Le Détecteur de Subtilités</h3>
+                    <p class="text-gray-600 mb-6">Ce modèle trouve les anomalies "locales" : des réclamations qui ne sont pas extrêmes en soi, mais qui sont inhabituelles *par rapport à leur groupe* (ex: un médecin plus cher que ses pairs).</p>
+                    <h4 class="text-lg font-semibold text-center mb-4">Composition du Top 300 Anomalies</h4>
+                    <div class="chart-container">
+                        <canvas id="lofCompositionChart" aria-label="Diagramme circulaire de la composition des anomalies LOF par type de soin" role="img"></canvas>
+                    </div>
+                    <p class="mt-6 font-semibold text-center text-gray-700">
+                        <span class="palette-secondary">Leçon Clé :</span> Le LOF identifie les abus à haute fréquence dans les soins courants (Out-Patient), là où l'IF ne voit rien d'anormal.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Résultats Graphe -->
+        <section id="findings-graph" class="mb-20">
+            <h2 class="mb-6">Résultat 2: Le Modèle Graphe</h2>
+            <p class="section-intro mb-12">
+                Les fraudes les plus complexes sont organisées. L'analyse des relations (graphes) est la seule façon de détecter les collusions entre bénéficiaires et prestataires, ce que les modèles tabulaires ne peuvent pas voir.
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div class="card p-6 md:p-8">
+                    <h3>Le Graphe Biparti: Bénéficiaires ↔ Prestataires</h3>
+                    <p class="text-gray-600 mb-6">Nous avons modélisé l'ensemble du portefeuille comme un réseau. Cela nous permet de poser des questions impossibles auparavant :</p>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Certains prestataires partagent-ils anormalement les mêmes patients ? (Analyse des "4-cycles")</li>
+                        <li>Y a-t-il des prestataires "Hubs" qui concentrent une activité suspecte ?</li>
+                        <li>Des groupes de bénéficiaires ont-ils des comportements de soins identiques ?</li>
+                    </ul>
+                    <p class="mt-6 font-semibold text-gray-700">
+                        <span class="palette-tertiary">Leçon Clé :</span> L'analyse de graphe passe de "Cette facture est-elle suspecte ?" à "Cette *relation* est-elle suspecte ?".
+                    </p>
+                </div>
+                <div class="stat-card bg-palette-tertiary-light border border-palette-tertiary">
+                    <div class="stat-value palette-tertiary">7 500</div>
+                    <div class="stat-label text-gray-700">Bénéficiaires connectés au "Hub" Prestataire<br>le plus dense identifié</div>
+                    <p class="mt-4 text-gray-600">L'analyse de graphe a révélé des prestataires (hubs) avec une concentration massive de bénéficiaires, un point de départ critique pour les enquêtes sur la fraude organisée.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Conclusion & Complémentarité -->
+        <section id="conclusion" class="mb-12">
+            <h2 class="mb-6">La Conclusion Indispensable: La Complémentarité</h2>
+            <p class="section-intro mb-12">
+                La découverte la plus importante de cette étude est que ces trois modèles ne trouvent PAS les mêmes anomalies. Le taux de recouvrement entre leurs détections est incroyablement faible.
+            </p>
+            <h3 class="text-center text-2xl font-bold mb-8">Recouvrement des Anomalies (Top 300)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="stat-card bg-palette-primary-light border-l-8 border-palette-primary">
+                    <div class="stat-value palette-primary">0.7%</div>
+                    <div class="stat-label">Recouvrement entre<br>IF ∩ LOF</div>
+                </div>
+                <div class="stat-card bg-palette-secondary-light border-l-8 border-palette-secondary">
+                    <div class="stat-value palette-secondary">0.6%</div>
+                    <div class="stat-label">Recouvrement entre<br>IF ∩ Graphe</div>
+                </div>
+                <div class="stat-card bg-palette-tertiary-light border-l-8 border-palette-tertiary">
+                    <div class="stat-value palette-tertiary">1.3%</div>
+                    <div class="stat-label">Recouvrement entre<br>LOF ∩ Graphe</div>
+                </div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto mt-12 p-8 card bg-gray-800 text-white">
+                <h3 class="text-3xl text-center text-white mb-6">Une Stratégie Hybride est Essentielle</h3>
+                <p class="text-lg text-gray-300 text-center leading-relaxed">
+                    Utiliser un seul modèle, c'est se bander les yeux. Une détection de fraude efficace doit combiner ces approches :
+                </p>
+                <ul class="mt-6 space-y-4 text-lg">
+                    <li class="flex items-start">
+                        <span class="text-2xl palette-primary mr-4">1.</span>
+                        <div><strong class="text-white">Isolation Forest</strong> trouve la fraude <strong class="palette-primary">extrême et coûteuse</strong>.</div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-2xl palette-secondary mr-4">2.</span>
+                        <div><strong class="text-white">LOF</strong> trouve la fraude <strong class="palette-secondary">subtile et locale</strong>.</div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-2xl palette-tertiary mr-4">3.</span>
+                        <div><strong class="text-white">Le Graphe</strong> trouve la fraude <strong class="palette-tertiary">organisée et collusive</strong>.</div>
+                    </li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center py-6 bg-white border-t border-gray-200">
+        <p class="text-gray-500">Infographie basée sur le mémoire de M. Wendpanga Steve Giovanni TAPSOBA (Université Paris-Dauphine - PSL - Tunis) pour Nextcare Tunisie.</p>
+        <p class="text-xs text-gray-400 mt-2">Données modifiées pour des raisons de confidentialité. Les proportions sont conservées.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const CHART_PALETTE = {
+                primary: '#00F0B5',
+                secondary: '#FFC024',
+                tertiary: '#FF7400',
+                gray: '#9CA3AF',
+                blue: '#3B82F6',
+                lightGray: '#F3F4F6'
+            };
+
+            // Helper pour couper les labels longs
+            const wrapText = (label, maxWidth = 16) => {
+                if (typeof label !== 'string' || label.length <= maxWidth) return label;
+                const words = label.split(' ');
+                const lines = [];
+                let currentLine = '';
+                for (const word of words) {
+                    const testLine = (currentLine + ' ' + word).trim();
+                    if (testLine.length > maxWidth) {
+                        if (currentLine) lines.push(currentLine.trim());
+                        currentLine = word;
+                    } else {
+                        currentLine = testLine;
+                    }
+                }
+                if (currentLine) lines.push(currentLine.trim());
+                return lines;
+            };
+
+            // --- Graphique 1 : FOB (barres verticales) - proportions illustratives ---
+            const ctxFob = document.getElementById('fobChart')?.getContext('2d');
+            if (ctxFob) {
+                new Chart(ctxFob, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Out-Patient', 'Dental', 'Optical', 'In-Patient'].map(l => wrapText(l)),
+                        datasets: [{
+                            label: '% des Réclamations',
+                            data: [85, 11, 4, 1], // arrondi pour illustratif (total 101 mais visuellement proche)
+                            backgroundColor: [CHART_PALETTE.blue, CHART_PALETTE.secondary, CHART_PALETTE.primary, CHART_PALETTE.tertiary],
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { title: (items) => items[0].label } }
+                        },
+                        scales: { y: { beginAtZero: true, title: { display: true, text: 'Pourcentage (%)' } } }
+                    }
+                });
+            }
+
+            // --- Graphique 2 : Provider Type (barres horizontales) - proportions illustratives ---
+            const ctxProvider = document.getElementById('providerTypeChart')?.getContext('2d');
+            if (ctxProvider) {
+                new Chart(ctxProvider, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Pharmacy', 'Diagnostic facilities', 'Dental Center', 'Hospital', 'Optometry', 'Polyclinic'].map(l => wrapText(l)),
+                        datasets: [{
+                            label: '% des Réclamations',
+                            data: [40, 32, 12, 7, 4, 0], // arrondis
+                            backgroundColor: [CHART_PALETTE.blue, CHART_PALETTE.secondary, CHART_PALETTE.primary, CHART_PALETTE.tertiary, CHART_PALETTE.gray, CHART_PALETTE.lightGray],
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { title: (items) => items[0].label } }
+                        },
+                        scales: { x: { beginAtZero: true, title: { display: true, text: 'Pourcentage (%)' } } }
+                    }
+                });
+            }
+
+            // --- Graphique 3 : IF Lift (échelle log) - valeurs illustratives ---
+            const ctxIfLift = document.getElementById('ifLiftChart')?.getContext('2d');
+            if (ctxIfLift) {
+                new Chart(ctxIfLift, {
+                    type: 'bar',
+                    data: {
+                        labels: ['In-Patient', 'Optical', 'Dental', 'Out-Patient'].map(l => wrapText(l)),
+                        datasets: [{
+                            label: 'Lift (Sur-représentation)',
+                            data: [55, 6, 1.8, 0.1], // arrondis
+                            backgroundColor: CHART_PALETTE.primary,
+                            borderRadius: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: { callbacks: { title: (items) => items[0].label } }
+                        },
+                        scales: {
+                            y: {
+                                type: 'logarithmic',
+                                title: { display: true, text: 'Lift (Échelle Log)' }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // --- Graphique 4 : LOF Composition (doughnut) - proportions illustratives ---
+            const ctxLof = document.getElementById('lofCompositionChart')?.getContext('2d');
+            if (ctxLof) {
+                new Chart(ctxLof, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Out-Patient', 'In-Patient', 'Optical', 'Dental'].map(l => wrapText(l)),
+                        datasets: [{
+                            label: 'Composition des Anomalies LOF (%)',
+                            data: [75, 10, 8, 7], // somme = 100
+                            backgroundColor: [CHART_PALETTE.secondary, CHART_PALETTE.tertiary, CHART_PALETTE.primary, CHART_PALETTE.gray],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom' },
+                            tooltip: { callbacks: { title: (items) => items[0].label } }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
